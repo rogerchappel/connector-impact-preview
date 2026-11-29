@@ -315,6 +315,18 @@ describe("connector impact preview", () => {
     assert.deepEqual(preview.redactedPayload.entries, ["[REDACTED]", { message: "Bearer [REDACTED]" }]);
   });
 
+  it("redacts AWS access-key-shaped values in rendered previews", () => {
+    const accessKey = "AKIA" + "ABCDEFGHIJKLMNOP";
+    const preview = previewManifest({
+      connector: "crm", action: "update", target: "contact-1",
+      payload: { note: `key ${accessKey}`, nested: [accessKey, { value: accessKey }] }
+    });
+    const rendered = renderJson(preview);
+    assert.doesNotMatch(rendered, new RegExp(accessKey));
+    assert.equal(preview.redactedPayload.note, "key [REDACTED]");
+    assert.deepEqual(preview.redactedPayload.nested, ["[REDACTED]", { value: "[REDACTED]" }]);
+  });
+
   it("redacts secret-like keys in json output", async () => {
     const manifest = await loadManifest(fixture("github-comment.json"));
     const preview = previewManifest(manifest);

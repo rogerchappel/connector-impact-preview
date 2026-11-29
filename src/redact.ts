@@ -1,5 +1,6 @@
 const secretKeyPattern = /(token|secret|password|api[_-]?key|authorization|cookie|credential)/i;
 const secretValuePatterns = [
+  /\bAKIA[A-Z0-9]{16}\b/g,
   /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g,
   /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g,
   /\b(?:sk|pk)-[A-Za-z0-9_-]{20,}\b/g,
