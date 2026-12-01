@@ -1,5 +1,7 @@
 # connector-impact-preview
 
+Requires Node.js 22, 23, or 24. All supported release lines are exercised by CI.
+
 Turn a proposed connector action into a local, reviewable impact summary before asking for approval.
 
 Requires Node.js 22, 23, or 24. All supported release lines are exercised by CI.
