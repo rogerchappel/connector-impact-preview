@@ -19,7 +19,8 @@
     "SECURITY.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
-    "scripts/package-smoke.mjs"
+    "scripts/package-smoke.mjs",
+    "examples"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
