@@ -113,18 +113,19 @@ preserves the original string values (subject to secret redaction).
 
 ## Verification
 
-Run the same checks used for release-readiness before publishing or opening a release PR:
+Run the repository's release verification gate before proposing a release:
 
 ```bash
-npm run check
-npm test
-npm run build
-npm run smoke
 npm run release:check
-npm pack --dry-run
 ```
 
-CI runs `npm run release:check` on pull requests and pushes to `main`, including the package smoke that verifies built files and pack contents.
+This gate checks the supported Node.js version, runs the validation suite, and
+smokes the built package and its packed contents. It includes the focused checks
+in `npm run validate` (type-check, tests, CLI smoke, and fixture preview). CI
+runs this same gate for pull requests and pushes to `main`.
+
+For a local package-content preview, `npm pack --dry-run` is optional; the
+release gate already checks package contents without publishing anything.
 
 ## Safety Notes
 
