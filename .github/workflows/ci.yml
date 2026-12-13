@@ -33,6 +33,9 @@ jobs:
       - name: Check Node.js support policy
         run: npm run support:check
 
+      - name: Run unit tests
+        run: npm test
+
       - name: Run release readiness gate
         run: npm run release:check
 
