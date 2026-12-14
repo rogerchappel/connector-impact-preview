@@ -327,6 +327,22 @@ describe("connector impact preview", () => {
     assert.deepEqual(preview.redactedPayload.nested, ["[REDACTED]", { value: "[REDACTED]" }]);
   });
 
+  it("redacts every documented secret-like key in nested objects and arrays", () => {
+    const secretKeys = ["token", "password", "apiKey", "authorization", "credential"];
+    const nested = Object.fromEntries(secretKeys.map((key) => [key, `synthetic_${key}`]));
+    const preview = previewManifest({
+      connector: "crm",
+      action: "update",
+      target: "contact-1",
+      payload: { nested: [nested] }
+    });
+
+    for (const key of secretKeys) {
+      assert.equal((preview.redactedPayload.nested as Record<string, unknown>[])[0][key], "[REDACTED]");
+      assert.ok(!JSON.stringify(preview).includes(`synthetic_${key}`));
+    }
+  });
+
   it("redacts secret-like keys in json output", async () => {
     const manifest = await loadManifest(fixture("github-comment.json"));
     const preview = previewManifest(manifest);
