@@ -351,6 +351,28 @@ describe("connector impact preview", () => {
     assert.doesNotMatch(rendered, /ghp_secret/);
   });
 
+  it("redacts punctuation and case variants recursively while preserving ordinary keys in both renderers", () => {
+    const preview = previewManifest({
+      connector: "crm",
+      action: "update",
+      target: "contact-1",
+      payload: {
+        Api_Key: "synthetic_api_key",
+        "api-key.value": "synthetic_dotted_key",
+        AUTHORIZATION: "synthetic_authorization",
+        ordinary_key: "keep-this-key",
+        profile: [{ PassWord: "synthetic_password", displayName: "Keep Name" }]
+      }
+    });
+
+    for (const rendered of [renderJson(preview), renderMarkdown(preview)]) {
+      assert.match(rendered, /\[REDACTED\]/);
+      assert.match(rendered, /keep-this-key/);
+      assert.match(rendered, /Keep Name/);
+      assert.doesNotMatch(rendered, /synthetic_(api_key|dotted_key|authorization|password)/);
+    }
+  });
+
   it("recursively redacts changed-field values before rendering", () => {
     const preview = previewManifest({
       connector: "crm",
